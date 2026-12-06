@@ -139,6 +139,9 @@
    plan 02.1-03). */
 .right-nav ul ul {
   padding-left: var(--space-md);
+  /* Same gap as between sibling items (li + li above), so the first sub-item
+     isn't flush against its parent heading's link. */
+  margin-top: var(--space-sm);
 }
 
 /* Mobile left-sidebar toggle - hidden on desktop, shown only below the
