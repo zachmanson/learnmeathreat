@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="420" viewBox="0 0 448 420">
+    <line x1="138" y1="370" x2="138" y2="330" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="0.35" />
+    <line x1="224" y1="370" x2="224" y2="330" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="0.35" />
+    <line x1="310" y1="370" x2="310" y2="330" stroke="#1a1a2e" stroke-width="2.4" stroke-opacity="1" />
+    <line x1="396" y1="370" x2="396" y2="330" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="0.35" />
+    <line x1="138" y1="300" x2="181" y2="260" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="0.35" />
+    <line x1="224" y1="300" x2="181" y2="260" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="0.35" />
+    <line x1="310" y1="300" x2="353" y2="260" stroke="#1a1a2e" stroke-width="2.4" stroke-opacity="1" />
+    <line x1="396" y1="300" x2="353" y2="260" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="1" />
+    <line x1="181" y1="230" x2="267" y2="190" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="1" />
+    <line x1="353" y1="230" x2="267" y2="190" stroke="#1a1a2e" stroke-width="2.4" stroke-opacity="1" />
+    <line x1="52" y1="160" x2="189.6" y2="120" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="1" />
+    <line x1="267" y1="160" x2="189.6" y2="120" stroke="#1a1a2e" stroke-width="2.4" stroke-opacity="1" />
+    <line x1="52" y1="160" x2="138" y2="50" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="1" />
+    <line x1="189.6" y1="90" x2="138" y2="50" stroke="#1a1a2e" stroke-width="2.4" stroke-opacity="1" />
+    <rect x="106" y="370" width="64" height="30" rx="4" fill="none" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="0.35" />
+    <text x="138" y="390" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="0.35"><tspan font-style="italic">s</tspan><tspan baseline-shift="-25%" font-size="11">1</tspan></text>
+    <rect x="192" y="370" width="64" height="30" rx="4" fill="none" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="0.35" />
+    <text x="224" y="390" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="0.35"><tspan font-style="italic">s</tspan><tspan baseline-shift="-25%" font-size="11">2</tspan></text>
+    <rect x="278" y="370" width="64" height="30" rx="4" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="310" y="390" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="1"><tspan font-style="italic">s</tspan><tspan baseline-shift="-25%" font-size="11">3</tspan></text>
+    <rect x="364" y="370" width="64" height="30" rx="4" fill="none" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="0.35" />
+    <text x="396" y="390" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="0.35"><tspan font-style="italic">s</tspan><tspan baseline-shift="-25%" font-size="11">4</tspan></text>
+    <rect x="106" y="300" width="64" height="30" rx="4" fill="none" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="0.35" />
+    <text x="138" y="320" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="0.35"><tspan font-style="italic">h</tspan><tspan baseline-shift="-25%" font-size="11">1</tspan></text>
+    <rect x="192" y="300" width="64" height="30" rx="4" fill="none" stroke="#1a1a2e" stroke-width="1.2" stroke-opacity="0.35" />
+    <text x="224" y="320" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="0.35"><tspan font-style="italic">h</tspan><tspan baseline-shift="-25%" font-size="11">2</tspan></text>
+    <rect x="278" y="300" width="64" height="30" rx="4" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="310" y="320" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="1"><tspan font-style="italic">h</tspan><tspan baseline-shift="-25%" font-size="11">3</tspan></text>
+    <rect x="364" y="300" width="64" height="30" rx="4" fill="none" stroke="#1a1a2e" stroke-width="1.6" stroke-dasharray="5 3" />
+    <text x="396" y="320" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="1"><tspan font-style="italic">h</tspan><tspan baseline-shift="-25%" font-size="11">4</tspan></text>
+    <rect x="149" y="230" width="64" height="30" rx="4" fill="none" stroke="#1a1a2e" stroke-width="1.6" stroke-dasharray="5 3" />
+    <text x="181" y="250" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="1"><tspan font-style="italic">h</tspan><tspan baseline-shift="-25%" font-size="11">12</tspan></text>
+    <rect x="321" y="230" width="64" height="30" rx="4" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="353" y="250" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="1"><tspan font-style="italic">h</tspan><tspan baseline-shift="-25%" font-size="11">34</tspan></text>
+    <rect x="235" y="160" width="64" height="30" rx="4" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="267" y="180" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="1"><tspan font-style="italic">h</tspan><tspan baseline-shift="-25%" font-size="11">root</tspan></text>
+    <rect x="20" y="160" width="64" height="30" rx="4" fill="none" stroke="#1a1a2e" stroke-width="1.6" stroke-dasharray="5 3" />
+    <text x="52" y="180" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="1"><tspan font-style="italic">P</tspan></text>
+    <rect x="157.6" y="90" width="64" height="30" rx="4" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="189.6" y="110" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="1"><tspan font-style="italic">t</tspan></text>
+    <rect x="106" y="20" width="64" height="30" rx="4" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="138" y="40" font-family="Georgia, serif" font-size="16" style="font-variant-numeric: lining-nums" text-anchor="middle" fill="#1a1a2e" fill-opacity="1"><tspan font-style="italic">Q</tspan></text>
+</svg>

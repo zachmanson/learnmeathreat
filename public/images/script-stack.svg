@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="168" viewBox="0 0 520 168">
+    <text x="68" y="34" text-anchor="middle" fill="#1a1a2e" font-family="ui-monospace, Consolas, monospace" font-size="13">scriptSig</text>
+    <text x="308" y="34" text-anchor="middle" fill="#1a1a2e" font-family="Georgia, serif" style="font-variant-numeric: lining-nums" font-size="15" font-style="italic">locking script</text>
+    <line x1="116" y1="20" x2="116" y2="148" stroke="#1a1a2e" stroke-width="1.2" stroke-dasharray="5 3" />
+    <text x="68" y="64" text-anchor="middle" fill="#1a1a2e" font-family="ui-monospace, Consolas, monospace" font-size="14">OP_2</text>
+    <line x1="40" y1="148" x2="96" y2="148" stroke="#1a1a2e" stroke-width="1.6" />
+    <rect x="46" y="118" width="44" height="30" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="68" y="139" text-anchor="middle" fill="#1a1a2e" font-family="Georgia, serif" style="font-variant-numeric: lining-nums" font-size="16">2</text>
+    <text x="164" y="64" text-anchor="middle" fill="#1a1a2e" font-family="ui-monospace, Consolas, monospace" font-size="14">OP_3</text>
+    <line x1="136" y1="148" x2="192" y2="148" stroke="#1a1a2e" stroke-width="1.6" />
+    <rect x="142" y="118" width="44" height="30" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="164" y="139" text-anchor="middle" fill="#1a1a2e" font-family="Georgia, serif" style="font-variant-numeric: lining-nums" font-size="16">2</text>
+    <rect x="142" y="88" width="44" height="30" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="164" y="109" text-anchor="middle" fill="#1a1a2e" font-family="Georgia, serif" style="font-variant-numeric: lining-nums" font-size="16">3</text>
+    <text x="260" y="64" text-anchor="middle" fill="#1a1a2e" font-family="ui-monospace, Consolas, monospace" font-size="14">OP_ADD</text>
+    <line x1="232" y1="148" x2="288" y2="148" stroke="#1a1a2e" stroke-width="1.6" />
+    <rect x="238" y="118" width="44" height="30" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="260" y="139" text-anchor="middle" fill="#1a1a2e" font-family="Georgia, serif" style="font-variant-numeric: lining-nums" font-size="16">5</text>
+    <text x="356" y="64" text-anchor="middle" fill="#1a1a2e" font-family="ui-monospace, Consolas, monospace" font-size="14">OP_5</text>
+    <line x1="328" y1="148" x2="384" y2="148" stroke="#1a1a2e" stroke-width="1.6" />
+    <rect x="334" y="118" width="44" height="30" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="356" y="139" text-anchor="middle" fill="#1a1a2e" font-family="Georgia, serif" style="font-variant-numeric: lining-nums" font-size="16">5</text>
+    <rect x="334" y="88" width="44" height="30" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="356" y="109" text-anchor="middle" fill="#1a1a2e" font-family="Georgia, serif" style="font-variant-numeric: lining-nums" font-size="16">5</text>
+    <text x="452" y="64" text-anchor="middle" fill="#1a1a2e" font-family="ui-monospace, Consolas, monospace" font-size="14">OP_EQUAL</text>
+    <line x1="424" y1="148" x2="480" y2="148" stroke="#1a1a2e" stroke-width="1.6" />
+    <rect x="430" y="118" width="44" height="30" fill="#1a1a2e" fill-opacity="0.15" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="452" y="139" text-anchor="middle" fill="#1a1a2e" font-family="Georgia, serif" style="font-variant-numeric: lining-nums" font-size="16">1</text>
+</svg>
