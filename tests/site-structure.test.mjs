@@ -180,6 +180,22 @@ test('12. Quantum Algorithms chapter (flat fallback) lists its posts title-only'
   }
 });
 
+test('13. every page has a footer with GitHub, LinkedIn, and email contact links', () => {
+  const contactHrefs = [
+    'href="https://github.com/zachmanson/"',
+    'href="https://www.linkedin.com/in/zach-manson-118440151/"',
+    'href="mailto:zach@learnmeathreat.com"',
+  ];
+  for (const page of ['index.html', `posts/${PUBLISHED_SLUG}/index.html`]) {
+    const html = readDistFile(page);
+    const footer = html.match(/<footer class="site-footer"[^>]*>([\s\S]*?)<\/footer>/);
+    assert.ok(footer, `dist/${page} has no <footer class="site-footer">`);
+    for (const href of contactHrefs) {
+      assert.ok(footer[1].includes(href), `dist/${page} footer missing ${href}`);
+    }
+  }
+});
+
 function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }

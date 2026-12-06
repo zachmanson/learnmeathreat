@@ -83,9 +83,32 @@ a {
 }
 
 .site-header,
-main {
+main,
+.site-footer {
   max-width: 68ch;
   margin: 0 auto;
+}
+
+/* Contact links on every page. Muted like the header nav so it reads as
+   site chrome, not content. */
+.site-footer {
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--surface);
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--text);
 }
 
 /* Overrides main's own max-width (not the child's) on post pages, so the
@@ -119,7 +142,8 @@ main:has(.post-layout:not([data-has-right-nav])) {
    stays exactly 68ch. */
 @media (max-width: 900px) {
   .site-header,
-  main {
+  main,
+  .site-footer {
     padding-inline: var(--space-md);
   }
 }
