@@ -217,7 +217,7 @@ If a peer sends a node a transaction it already has, the node just ignores it, s
 :::
 
 When a node receives your transaction, it has to check it before passing it on to its peers. It checks that\
-every input points to a UTXO that's in its [UTXO set](/posts/utxos/);\
+every input points to a UTXO that's in its [UTXO set](/posts/utxos/), or to an output of another transaction it has already checked and accepted;\
 every input's unlocking data satisfies the locking script of the UTXO it spends, which for the example means the public key hashes to the $\operatorname{HASH160}$ in the locking script and the signature verifies under that public key; and\
 the outputs don't add up to more than the inputs.
 
