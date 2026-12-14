@@ -107,13 +107,13 @@ The extra item is there because of a bug in Satoshi's original code that makes `
 
 You can use that script as a locking script directly. This is called *bare multisig*, and just like P2PK, it puts every public key in the output from the moment the UTXO is created. It also has no address, so you'd have to send the person paying you the whole script, and they'd pay the fee for all of its bytes.
 
-In 2012, *pay to script hash* (P2SH) fixed the missing address the same way P2PKH did for P2PK, by having the person paying lock to a hash of the script instead of the script itself \cite{And12}. The locking script is
+In 2012, *pay to script hash* (P2SH) fixed the missing address the same way P2PKH did for P2PK, by having the person paying lock to a hash of the script instead of the script itself \cite{And12a}. The locking script is
 
 ```
 OP_HASH160 <20-byte hash> OP_EQUAL
 ```
 
-and the script that got hashed is called the *redeem script*. Whoever spends the UTXO pushes the redeem script as the last item of the `scriptSig`, after the signatures. Since the whole redeem script gets pushed as one item, it can be at most 520 bytes. If you run the `scriptSig` and then the locking script the normal way, you might notice a problem. All that does is check that the redeem script hashes to the right value, and nothing has checked a signature yet. So P2SH adds one more rule: whenever a locking script has exactly this form and passes, the node takes the last item the `scriptSig` pushed, reads it as a script, and runs it on whatever else the `scriptSig` left on the stack. The input is only valid if that passes too \cite{And12}.
+and the script that got hashed is called the *redeem script*. Whoever spends the UTXO pushes the redeem script as the last item of the `scriptSig`, after the signatures. Since the whole redeem script gets pushed as one item, it can be at most 520 bytes. If you run the `scriptSig` and then the locking script the normal way, you might notice a problem. All that does is check that the redeem script hashes to the right value, and nothing has checked a signature yet. So P2SH adds one more rule: whenever a locking script has exactly this form and passes, the node takes the last item the `scriptSig` pushed, reads it as a script, and runs it on whatever else the `scriptSig` left on the stack. The input is only valid if that passes too \cite{And12a}.
 
 P2SH addresses use the same Base58Check encoding as P2PKH ones, but with the version byte `05` instead of `00`, which makes them start with a `3`. Since a P2SH address is just a hash, the person paying you can't tell whether it's multisig or something else entirely.
 
