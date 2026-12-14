@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="302" viewBox="0 0 750 302">
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a2e" /></marker></defs>
+    <text x="165" y="34" font-family="Georgia, serif" font-size="14" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">block 970,798</text>
+    <rect x="80" y="46" width="170" height="236" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6" />
+    <text x="92" y="64" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic">header</text>
+    <rect x="92" y="72" width="146" height="98" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="165" y="91" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nVersion</text>
+    <text x="165" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">hashPrevBlock</text>
+    <text x="165" y="121" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">hashMerkleRoot</text>
+    <text x="165" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nTime</text>
+    <text x="165" y="151" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nBits</text>
+    <text x="165" y="166" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nNonce</text>
+    <line x1="80" y1="182" x2="250" y2="182" stroke="#1a1a2e" stroke-width="1.2" stroke-dasharray="5 3" />
+    <line x1="117" y1="240" x2="133" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="149" y1="240" x2="133" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="181" y1="240" x2="197" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="213" y1="240" x2="197" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="133" y1="220" x2="165" y2="198" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="197" y1="220" x2="165" y2="198" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="165" y1="198" x2="165" y2="170" stroke="#1a1a2e" stroke-width="1.2"  />
+    <circle cx="133" cy="220" r="2.5" fill="#1a1a2e" />
+    <circle cx="197" cy="220" r="2.5" fill="#1a1a2e" />
+    <circle cx="165" cy="198" r="3" fill="#1a1a2e" />
+    <rect x="106" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <rect x="138" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <rect x="170" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <rect x="202" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="165" y="272" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle">transactions</text>
+    <line x1="112" y1="102" x2="42" y2="102" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <text x="405" y="34" font-family="Georgia, serif" font-size="14" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">block 970,799</text>
+    <rect x="320" y="46" width="170" height="236" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6" />
+    <text x="332" y="64" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic">header</text>
+    <rect x="332" y="72" width="146" height="98" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="405" y="91" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nVersion</text>
+    <text x="405" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">hashPrevBlock</text>
+    <text x="405" y="121" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">hashMerkleRoot</text>
+    <text x="405" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nTime</text>
+    <text x="405" y="151" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nBits</text>
+    <text x="405" y="166" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nNonce</text>
+    <line x1="320" y1="182" x2="490" y2="182" stroke="#1a1a2e" stroke-width="1.2" stroke-dasharray="5 3" />
+    <line x1="357" y1="240" x2="373" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="389" y1="240" x2="373" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="421" y1="240" x2="437" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="453" y1="240" x2="437" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="373" y1="220" x2="405" y2="198" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="437" y1="220" x2="405" y2="198" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="405" y1="198" x2="405" y2="170" stroke="#1a1a2e" stroke-width="1.2"  />
+    <circle cx="373" cy="220" r="2.5" fill="#1a1a2e" />
+    <circle cx="437" cy="220" r="2.5" fill="#1a1a2e" />
+    <circle cx="405" cy="198" r="3" fill="#1a1a2e" />
+    <rect x="346" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <rect x="378" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <rect x="410" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <rect x="442" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="405" y="272" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle">transactions</text>
+    <line x1="352" y1="102" x2="254" y2="102" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <text x="645" y="34" font-family="Georgia, serif" font-size="14" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">block 970,800</text>
+    <rect x="560" y="46" width="170" height="236" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6" />
+    <text x="572" y="64" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic">header</text>
+    <rect x="572" y="72" width="146" height="98" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="645" y="91" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nVersion</text>
+    <text x="645" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">hashPrevBlock</text>
+    <text x="645" y="121" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">hashMerkleRoot</text>
+    <text x="645" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nTime</text>
+    <text x="645" y="151" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nBits</text>
+    <text x="645" y="166" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#1a1a2e">nNonce</text>
+    <line x1="560" y1="182" x2="730" y2="182" stroke="#1a1a2e" stroke-width="1.2" stroke-dasharray="5 3" />
+    <line x1="597" y1="240" x2="613" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="629" y1="240" x2="613" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="661" y1="240" x2="677" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="693" y1="240" x2="677" y2="220" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="613" y1="220" x2="645" y2="198" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="677" y1="220" x2="645" y2="198" stroke="#1a1a2e" stroke-width="1.2"  />
+    <line x1="645" y1="198" x2="645" y2="170" stroke="#1a1a2e" stroke-width="1.2"  />
+    <circle cx="613" cy="220" r="2.5" fill="#1a1a2e" />
+    <circle cx="677" cy="220" r="2.5" fill="#1a1a2e" />
+    <circle cx="645" cy="198" r="3" fill="#1a1a2e" />
+    <rect x="586" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <rect x="618" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <rect x="650" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <rect x="682" y="240" width="22" height="14" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.2" />
+    <text x="645" y="272" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle">transactions</text>
+    <line x1="592" y1="102" x2="494" y2="102" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <text x="20" y="107" font-family="Georgia, serif" font-size="18" fill="#1a1a2e" >…</text>
+</svg>
