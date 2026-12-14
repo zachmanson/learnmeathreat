@@ -1,0 +1,10 @@
+// Cloudflare deploy config. The site is plain static files from `astro build`,
+// uploaded as Workers static assets. Without this file, `wrangler deploy` runs
+// its autoconfig, which tries `astro add cloudflare` (the SSR adapter) and fails.
+{
+  "name": "learnmeathreat",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist"
+  }
+}
