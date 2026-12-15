@@ -11,14 +11,10 @@
 // as its own paragraph, immediately after the element it labels - the same
 // convention LaTeX's own \label uses.
 
-// Keys are restricted to word characters and hyphens - NOT `[^}]+` - because
-// remark-directive's inline text-directive syntax (`:name`) fires on a bare
-// colon anywhere in running text, including inside a `\label{...}`/`\ref{...}`
-// key. A colon in a key gets the surrounding text node mangled by
-// remark-directive before this module ever sees it, so the key charset
-// simply excludes the character that triggers it (learned the hard way
-// authoring the authoring-primitives.md fixture: `\label{fig:example}` broke
-// silently until the colon was replaced with a hyphen).
+// Keys are restricted to word characters and hyphens, NOT `[^}]+`. Colons
+// used to be impossible here because remark-directive ate them; they are now
+// restored (restore-inline-directives.mjs), but keys stay colon-free so every
+// label on the site follows one format.
 export const LABEL_PATTERN = /^\\label\{([\w-]+)\}$/;
 export const REF_PATTERN = /\\ref\{([\w-]+)\}/g;
 

@@ -81,4 +81,6 @@ Citations use a LaTeX-familiar `\cite{key}` syntax, backed by the project-root `
 
 Writing the syntax itself inside inline code, like `` `\cite{Sho97}` ``, stays literal on purpose - the translation only touches prose text, not code spans, so you can reference the citation syntax without accidentally triggering a real citation.
 
+A colon in the middle of a word is just a colon, so a time like 17:53:08 UTC needs no escaping.
+
 That's the full set for now. If a real need for more variants shows up while writing actual posts, we'll add them, but the whole point is to keep this list short.

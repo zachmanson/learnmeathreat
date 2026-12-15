@@ -212,3 +212,8 @@ test('notation callout renders as its own callout variant', () => {
   const html = readDistFile(`posts/${FIXTURE_SLUG}/index.html`);
   assert.ok(html.includes('callout callout-notation'), 'expected "callout callout-notation" in fixture page');
 });
+
+test('a time with seconds in prose survives the full build', () => {
+  const html = readDistFile(`posts/${FIXTURE_SLUG}/index.html`);
+  assert.ok(html.includes('a time like 17:53:08 UTC needs'), 'expected "17:53:08" intact in fixture page');
+});

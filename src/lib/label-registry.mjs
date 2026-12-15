@@ -28,6 +28,7 @@ import remarkDirective from 'remark-directive';
 import remarkMath from 'remark-math';
 import { visit } from 'unist-util-visit';
 import { labelableKind, bareLabelKey, flattenText, PER_POST_TYPES, REF_PATTERN } from './label-shared.mjs';
+import { restoreInlineDirectives } from './restore-inline-directives.mjs';
 import { POST_DIRS } from './post-sources.mjs';
 
 const POSTS_DIRS = POST_DIRS.map((dir) => path.join(process.cwd(), dir));
@@ -157,10 +158,11 @@ export function validateAllRefs(posts, registry) {
   }
 }
 
-function parseMarkdownBody(content) {
+export function parseMarkdownBody(content) {
   const processor = unified().use(remarkParse).use(remarkDirective).use(remarkMath);
   const tree = processor.parse(content);
   processor.runSync(tree);
+  restoreInlineDirectives(tree, content);
   return tree;
 }
 

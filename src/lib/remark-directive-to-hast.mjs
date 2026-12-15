@@ -32,10 +32,13 @@
 // paragraph) render as separate rows. Everything else - typically an ordered
 // list of steps after `Procedure:` - is left as normal Markdown.
 //
+// Inline directives: the site has none, so any `:name` in prose is turned back
+// into text first - see src/lib/restore-inline-directives.mjs.
+//
 // Ordering constraint (load-bearing, per RESEARCH.md Pitfall 3): this
 // plugin MUST run after `remarkDirective` in `remarkPlugins` (which
-// produces the `containerDirective`/`leafDirective` nodes this plugin
-// consumes) and before Astro's internal remark-rehype conversion. See
+// produces the `containerDirective`/`leafDirective`/`textDirective` nodes
+// this plugin consumes) and before Astro's internal remark-rehype conversion. See
 // astro.config.mjs.
 //
 // CRITICAL scoping rule (RESEARCH.md Pitfall 3, copied from
@@ -48,6 +51,7 @@
 
 import { visit } from 'unist-util-visit';
 import { h } from 'hastscript';
+import { restoreInlineDirectives } from './restore-inline-directives.mjs';
 
 const CALLOUT_NAMES = new Set(['note', 'warning', 'tip', 'notation', 'definition']);
 const ALGORITHM_KEYWORD = /^(Input|Output|Procedure):[ \t]*/;
@@ -136,10 +140,12 @@ function transformAlgorithm(node, number) {
 }
 
 export function remarkDirectiveToHast() {
-  return (tree) => {
+  return (tree, file) => {
     let figureCounter = 0;
     let definitionCounter = 0;
     let algorithmCounter = 0;
+
+    restoreInlineDirectives(tree, String(file));
 
     visit(tree, (node) => {
       if (node.type !== 'containerDirective' && node.type !== 'leafDirective') return;
