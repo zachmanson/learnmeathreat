@@ -27,7 +27,7 @@ Script also limits how much the stack can hold. A single item can be at most 520
 Script is often described as Forth-like. Forth is an older programming language that also works on a stack, and a lot of Script's opcodes for shuffling the stack around have the same names as Forth's, like `OP_DUP` and `OP_SWAP` (`DUP` and `SWAP` in Forth). As far as I know, Satoshi never said whether that was on purpose.
 :::
 
-A node checks an input in two steps, using the same stack for both. First it runs the input's [unlocking script](/posts/transactions/) (`scriptSig`), starting from an empty stack. The `scriptSig` is a script too, and usually all it does is push whatever the locking script asks for, like a signature. Then the node runs the locking script of the UTXO being spent, which starts with whatever the `scriptSig` left on the stack. The input is valid if no opcode failed along the way and, at the end, the stack isn't empty and the item on top isn't zero \cite{Ant17}. (The example transaction's `scriptSig` was empty, since its unlocking data was in the witness. Newer kinds of locking script, like the one in the example, run a bit differently, and I'll get to them later in this post.)
+A node checks an input in two steps, using the same stack for both. First it runs the input's [unlocking script](/posts/transactions/) (`scriptSig`), starting from an empty stack. The `scriptSig` is a script too, and usually all it does is push whatever the locking script asks for, like a signature. Then the node runs the locking script of the UTXO being spent, which starts with whatever the `scriptSig` left on the stack \cite{Ant17}. The input is valid if no opcode failed along the way and, at the end, the stack isn't empty and the item on top isn't zero \cite{Bit26b}. (The example transaction's `scriptSig` was empty, since its unlocking data was in the witness. Newer kinds of locking script, like the one in the example, run a bit differently, and I'll get to them later in this post.)
 
 To understand this a bit better, let's look at a small example. Say a UTXO has the locking script `OP_3 OP_ADD OP_5 OP_EQUAL`. The opcodes `OP_0` to `OP_16` just push the numbers 0 to 16, so `OP_3` pushes 3 and `OP_5` pushes 5. `OP_ADD` pops the top two items and pushes their sum, and `OP_EQUAL` pops the top two items and pushes 1 if they're the same and 0 if they aren't. So this locking script basically says "whatever you give me, plus 3, has to equal 5". To unlock it, you'd make your input's `scriptSig` the single opcode `OP_2`, which pushes 2.
 
@@ -47,7 +47,7 @@ The first kind of locking script is the simplest one you could make out of a sig
 <pubkey> OP_CHECKSIG
 ```
 
-where `<pubkey>` is shorthand for pushing a public key onto the stack. `OP_CHECKSIG` pops a public key and a signature off the stack, runs ECDSA's [$\texttt{Vrfy}$](/posts/digital-signatures/) with them on this input's $m$, and pushes 1 if the signature is valid or 0 if it isn't. So the only thing the `scriptSig` needs to push is the signature, which I'll write as `<sig>`. This is called *pay to public key* (P2PK), and it's what Bitcoin used from its inception \cite{Ant17}.
+where `<pubkey>` is shorthand for pushing a public key onto the stack. `OP_CHECKSIG` pops a public key and a signature off the stack, runs ECDSA's [$\texttt{Vrfy}$](/posts/digital-signatures/) with them on this input's $m$, and pushes 1 if the signature is valid or 0 if it isn't. So the only thing the `scriptSig` needs to push is the signature, which I'll write as `<sig>`. This is called *pay to public key* (P2PK), and it's what Bitcoin used from its inception \cite{AnHa23}.
 
 As an example, consider one of the very first transactions ever made. On January 12, 2009, Satoshi Nakamoto sent 10 bitcoin to Hal Finney, a cryptographer who was one of the first people other than Satoshi to run Bitcoin's software. Hal later wrote that he was "the recipient of the first bitcoin transaction, when Satoshi sent ten coins to me as a test" \cite{Fin13}. The transaction's `txid` is
 
@@ -63,7 +63,7 @@ So where's the public key? This is what I'll keep track of for every kind of loc
 
 ## Pay to public key hash (P2PKH)
 
-Bitcoin had a second kind of locking script from the start, which deals with both of those problems: the public key sitting in the locking script, and having no address \cite{Ant17}. Instead of a public key, this locking script holds the [$\operatorname{HASH160}$](/posts/keys-and-addresses/) of one. It's
+Bitcoin had a second kind of locking script from the start, which deals with both of those problems: the public key sitting in the locking script, and having no address \cite{AnHa23}. Instead of a public key, this locking script holds the [$\operatorname{HASH160}$](/posts/keys-and-addresses/) of one. It's
 
 ```
 OP_DUP OP_HASH160 <20-byte hash> OP_EQUALVERIFY OP_CHECKSIG
@@ -143,7 +143,7 @@ The second is *pay to witness script hash* (P2WSH), which is
 OP_0 <32-byte hash>
 ```
 
-and it works like P2SH. The last item in the witness is the script itself, the 32 bytes are its $\operatorname{SHA-256}$, and the node checks the hash and then runs the script on the rest of the witness \cite{LLW15}. You might be wondering why this hash is 32 bytes when P2SH's is 20. A script is often put together by several people, and a dishonest one can try lots of versions of the shared script (each with a different public key of their own in it) against lots of scripts that only they can spend, looking for one of each with the same hash. If they find a pair, coins paid to the shared script can be spent with theirs. Since they get to pick both sides, that's a collision search, which by the [birthday bound](/posts/hash-functions/) takes about $2^{80}$ tries for a 160-bit hash, compared with about $2^{128}$ for a 256-bit one \cite{LLW15}.
+and it works like P2SH. The last item in the witness is the script itself, the 32 bytes are its $\operatorname{SHA-256}$, and the node checks the hash and then runs the script on the rest of the witness \cite{LLW15}. You might be wondering why this hash is 32 bytes when P2SH's is 20. A script is often put together by several people, and a dishonest one can try lots of versions of the shared script (each with a different public key of their own in it) against lots of scripts that only they can spend, looking for one of each with the same hash. If they find a pair, coins paid to the shared script can be spent with theirs \cite{Bit16}. Since they get to pick both sides, that's a collision search, which by the [birthday bound](/posts/hash-functions/) takes about $2^{80}$ tries for a 160-bit hash, compared with about $2^{128}$ for a 256-bit one \cite{LLW15}.
 
 The `OP_0` at the front of both scripts tells a node to check them with SegWit's rules, and the number of bytes after it (20 or 32) tells it which of the two it is. Taproot, in the next section, uses `OP_1` instead, and `OP_2` to `OP_16` are kept free for kinds of locking script that haven't been made yet \cite{LLW15}.
 
