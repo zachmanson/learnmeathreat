@@ -69,7 +69,7 @@ So far the `txid` has just been a long string of hex digits that points to an ea
 $$
 \texttt{txid} = \operatorname{SHA-256}(\operatorname{SHA-256}(\operatorname{bytes}(\text{transaction without its witnesses}))),
 $$
-where $\operatorname{bytes}(x)$ is $x$ written out as bytes, field by field in the order of the definition. The witnesses are left out on purpose. The reason has to do with signatures, so I'll come back to it once we get to what gets signed.
+where $\operatorname{bytes}(x)$ is $x$ [serialized](/posts/keys-and-addresses/), field by field in the order of the definition. The witnesses are left out on purpose. The reason has to do with signatures, so I'll come back to it once we get to what gets signed.
 
 :::note
 Hashing twice with $\operatorname{SHA-256}$ comes up so often in Bitcoin that from now on I'll write it as
@@ -122,7 +122,7 @@ every input's `txid`, `vout`, and `nSequence`;\
 every output; and\
 the amount and locking script of the UTXO that this input spends.
 
-These are written out as bytes in a fixed order \cite{LaWu16}. In Bitcoin, the hash function inside ECDSA's $\texttt{Sign}$ is $\operatorname{SHA-256}^2$, so what actually gets signed is technically $\operatorname{SHA-256}^2(m)$. Also, since different UTXOs can be locked to different keys, each input gets its own signature. The amount and locking script of the UTXO that each input spends vary input by input, so in a transaction with several inputs, each input's $m$ is different.
+These are serialized in a fixed order \cite{LaWu16}. In Bitcoin, the hash function inside ECDSA's $\texttt{Sign}$ is $\operatorname{SHA-256}^2$, so what actually gets signed is technically $\operatorname{SHA-256}^2(m)$. Also, since different UTXOs can be locked to different keys, each input gets its own signature. The amount and locking script of the UTXO that each input spends vary input by input, so in a transaction with several inputs, each input's $m$ is different.
 
 What matters here is that $m$ covers every input and output. If someone malicious sees your transaction and tries to change where the new UTXOs go or how much they are worth, $m$ changes and your signature $\sigma$ no longer verifies. The attacker would need a new valid signature under your key on a message you never signed. Nobody knows how to make one without the private key, even after seeing your signature on the original ([EUF-CMA](/posts/digital-signatures/)).
 
@@ -178,7 +178,7 @@ Not everyone went along with it. On August 1, 2017, a group that wanted bigger b
 
 ## The witness, byte by byte
 
-In the definition I put each witness inside its input, since every input has exactly one, and that's how Bitcoin's own code stores it. However, when a transaction is actually written out as bytes (the $\operatorname{bytes}(x)$ from the `txid` equation), the witnesses all get moved to the end, one per input in the same order as the inputs, just before `nLockTime`. Two extra bytes, `00` and `01`, go right after `nVersion` to mark that the transaction has witnesses \cite{LoWu16}. If you take out those two bytes and the witnesses, what's left is exactly what gets hashed into the `txid`.
+In the definition I put each witness inside its input, since every input has exactly one, and that's how Bitcoin's own code stores it. However, when a transaction is actually serialized (the $\operatorname{bytes}(x)$ from the `txid` equation), the witnesses all get moved to the end, one per input in the same order as the inputs, just before `nLockTime`. Two extra bytes, `00` and `01`, go right after `nVersion` to mark that the transaction has witnesses \cite{LoWu16}. If you take out those two bytes and the witnesses, what's left is exactly what gets hashed into the `txid`.
 
 For the example transaction, the witness looks like this byte by byte.
 

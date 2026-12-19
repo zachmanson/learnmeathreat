@@ -66,14 +66,14 @@ $$
 where $P$ is the serialized public key. These are the [two hash functions Bitcoin uses](/posts/hash-functions/) that I mentioned earlier.
 
 :::note
-Satoshi (Bitcoin's creator) never actually explained why Bitcoin uses this combination, so the best I can do is give the reasons people usually point to. $\operatorname{RIPEMD-160}$ has a 160-bit output, which keeps the hash short. Running $\operatorname{SHA-256}$ first means that to get from a hash back to a public key, an attacker would have to reverse both functions, so a break in just one of them isn't enough.
+Satoshi (Bitcoin's creator) never actually explained why Bitcoin uses this combination, so the best I can do is give the reasons people usually point to. $\operatorname{RIPEMD-160}$ has a 160-bit output, which keeps the hash short. Running $\operatorname{SHA-256}$ first means that to get from a hash back to a public key, an attacker would have to find a [preimage](/posts/hash-functions/) for both functions, so a break in just one of them isn't enough.
 
 This only helps with going backwards, though. For collisions, the 160-bit output caps things at about $2^{80}$ tries by the [birthday bound](/posts/hash-functions/).
 :::
 
 As the name suggests, the output of this hash function is 160 bits, or 20 bytes. One benefit is that 20 bytes is shorter than the 33 or 65 bytes of the compressed or uncompressed public key. Which format of the public key you hash doesn't matter, since both are valid. However, the two formats are different bytes, so they hash to completely different outputs. This means the same public key technically has two valid hashes, depending on which format was hashed.
 
-Another benefit of hashing the public key is that it hides the public key itself, at least until the associated coin is spent, so nobody can even start trying to recover $d$ from $P$. Not every type of address does this, and some leave the public key in plain view.
+Another benefit of hashing the public key is that it hides the public key itself, at least until the associated coin is spent. Since the hash is [preimage resistant](/posts/hash-functions/), nobody can work backwards from it to $P$, so they can't even start trying to recover $d$. Not every type of address does this, and some leave the public key in plain view.
 
 ## Addresses
 
