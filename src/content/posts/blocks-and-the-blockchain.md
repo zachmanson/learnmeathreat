@@ -51,14 +51,14 @@ Like with transactions, I think this is a lot easier to understand once you can 
 If you want to check for yourself, you can look this block up on [mempool.space](https://mempool.space/block/0000000000000000000106f49c5bcac1c4d1641bac9574b7a7caa2c74b61dd34).
 
 :::note
-I wrote `nVersion` in hex because as a normal number, 623,607,808, it doesn't look like a version number at all. These days most of its 32 bits are used as separate on/off switches instead of as one number. Whoever builds a block can turn some of them on to say they support a proposed change to Bitcoin's rules, and counting those switches across blocks is how the 95% support for [SegWit](/posts/transactions/) was measured. The rest are left free for them to set however they like.
+I wrote `nVersion` in hex because as a normal number, 623,607,808, it doesn't look like a version number at all. These days the top 3 bits are always `001`, and the other 29 are used as separate on/off switches instead of as one number. Whoever builds a block can turn one on to say they support a proposed change to Bitcoin's rules. For [SegWit](/posts/transactions/), that switch had to be on in 1,916 out of 2,016 blocks in a row (about two weeks' worth), which is how the 95% support was measured \cite{WTM+15}. A proposal from 2018 sets aside 16 of the 29 as extra bits that whoever builds the block can set freely, the same way as `nNonce` \cite{Btc18}. In the example block, every bit that's on apart from the top 3 is one of those 16.
 :::
 
 The header is 80 bytes no matter how many transactions the block holds, so the transactions make up almost all of the block's size. The example block is 1,700,427 bytes, which is over the 1 MB limit from before SegWit, but its [weight](/posts/transactions/) is 3,994,800, just under the 4 million weight unit limit, so this block was pretty much full.
 
 ## The block hash
 
-Just like transactions have a `txid`, blocks are identified by a hash, called the *block hash*. It's the header written out as bytes, field by field in the order of the definition, then hashed with $\operatorname{SHA-256}^2$,
+Just like transactions have a `txid`, blocks are identified by a hash, called the *block hash*. It's the header [serialized](/posts/keys-and-addresses/) field by field in the order of the definition, then hashed with $\operatorname{SHA-256}^2$,
 $$
 \text{block hash} = \operatorname{SHA-256}^2(\operatorname{bytes}(\text{header})).
 $$
