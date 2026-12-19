@@ -19,6 +19,5 @@ Anyways, here is what this section will cover:
 - [Transactions](/posts/transactions/), and how coins move from one person to another
 - [Locking scripts](/posts/locking-scripts/), and how Bitcoin decides who's allowed to spend a coin
 - [Blocks and the blockchain](/posts/blocks-and-the-blockchain/), and how transactions get bundled up and chained together
-- [Proof-of-work](/posts/proof-of-work/), and why adding a block takes so much computation
-- [Mining](/posts/mining/), and who does all that computation and why
+- [Proof-of-work and mining](/posts/proof-of-work/), and why adding a block takes so much computation and why anyone bothers doing it
 - [Forks](/posts/forks/), and what happens when the network disagrees
