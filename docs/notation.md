@@ -42,6 +42,7 @@ Symbol conventions for every post on the site. `/revisepost` checks drafts again
 | $(r, s)$ | The two parts of an ECDSA/Schnorr signature | digital-signatures |
 | $F$ | ECDSA's point-to-integer map, $(x, y) \mapsto x \bmod n$ | digital-signatures |
 | $I$ | Schnorr's one-time point, $I = kG$ | digital-signatures |
+| $\tau$ | Target: the 256-bit number a block hash must not be above, encoded in `nBits` | proof-of-work |
 
 ## Reserved for later
 
