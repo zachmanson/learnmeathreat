@@ -21,6 +21,7 @@ Revises a Learn Me a Threat draft for flow, technical accuracy, and voice — wi
 1. **Get the draft.**
    - Pasted text: use it as given.
    - Filename: read `src/content/posts/{name}.md` (accept the name with or without `.md` or the full path). If the file doesn't exist or the name is ambiguous, ask rather than guessing.
+   - Zach's drafts contain his own notes in parentheses (questions, "worded weirdly", "link?"). Treat each one as a required item: fix the spot it points at, answer any question in the change summary (fact questions go with the fact-check flags), and remove every note from the revised text. Tell a note apart from a real parenthetical aside by its content, and ask if unsure.
 
 2. **Load the Writing Rules section below before touching a word.** It is the single source of truth for the user's voice and style. When the user states a new rule or refines one, update that section; memory only records why each rule exists.
 
@@ -61,6 +62,7 @@ Every rule applies to revisions and to new prose drafted for a post.
 - Plain, never vague: a plain word is for something the reader hasn't been given yet. Once the post has shown the mechanism, name it precisely, and switch over from the plain stand-in the post used before then: "hashes" (not "guesses") once the post has said a guess is hashing a header, "find a proof-of-work" (not "solve the puzzle") once the PoW condition is defined. A stand-in that leaves the reader unsure what's actually happening is as bad as an unexplained term. Check every repeated plain word in a post for the point where it should become the precise one.
 - Before the blocks post: "block" is defined in transactions.md only as a group of transactions recorded together, about one every 10 minutes. Use it only where the point is size (the 1 MB limit, weight). Never say "blockchain", and never rely on who makes blocks, how they're chained or numbered, signalling, or forks. Describe those plainly ("whoever records transactions", "different records of which transactions happened") or cut them.
 - Pronouns, as established in `asymmetric-and-symmetric-cryptography.md`: "you" is the reader as protagonist in a scenario ("you want to send someone bitcoin"); "we" is author and reader working through math or reasoning together ("let's look at the group"); "I" is the author commenting on the post itself (scope, asides, opinions: "I'm not going to walk you through..."). Flag mismatches, e.g. "We are back at stage one" should be "You are back at stage one" because it describes the reader's scenario.
+- Named parties: when an example names one actor (MARA), name the others too (Foundry) instead of "the other miner" or "the other one". Once "the other" comes up more than once, readers lose track of who's who. A made-up example also shouldn't reuse a real block number or event the series already used for something else (e.g. block 970,801, the example transaction's second confirmation).
 
 ### Mechanics
 
