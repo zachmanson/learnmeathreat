@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="554" height="340" viewBox="0 0 554 340">
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a2e" /></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1a1a2e" stroke-width="1" stroke-opacity="0.3" /></pattern></defs>
+    <text x="20" y="36" font-family="Georgia, serif" font-size="15" fill="#1a1a2e" >(a)</text>
+    <rect x="60" y="79" width="96" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="108" y="106" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums"></text>
+    <line x1="60" y1="101" x2="38" y2="101" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <text x="18" y="106" font-family="Georgia, serif" font-size="18" fill="#1a1a2e" >…</text>
+    <rect x="186" y="46" width="96" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="2.4"  />
+    <text x="234" y="65" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">breaks a</text>
+    <text x="234" y="80" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">new rule</text>
+    <line x1="186" y1="68" x2="160" y2="93" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <rect x="312" y="46" width="96" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="360" y="73" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums"></text>
+    <line x1="312" y1="68" x2="286" y2="68" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <rect x="438" y="46" width="96" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="486" y="73" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums"></text>
+    <line x1="438" y1="68" x2="412" y2="68" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <rect x="186" y="112" width="96" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="234" y="139" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums"></text>
+    <line x1="186" y1="134" x2="160" y2="109" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <text x="20" y="200" font-family="Georgia, serif" font-size="15" fill="#1a1a2e" >(b)</text>
+    <rect x="60" y="243" width="96" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="108" y="270" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums"></text>
+    <line x1="60" y1="265" x2="38" y2="265" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <text x="18" y="270" font-family="Georgia, serif" font-size="18" fill="#1a1a2e" >…</text>
+    <rect x="186" y="210" width="96" height="44" rx="6" fill="#1a1a2e" fill-opacity="0.12" stroke="#1a1a2e" stroke-width="2.4" stroke-dasharray="5 3" />
+    <text x="234" y="229" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">breaks a</text>
+    <text x="234" y="244" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">new rule</text>
+    <line x1="186" y1="232" x2="160" y2="257" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <rect x="186" y="276" width="96" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="234" y="303" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums"></text>
+    <line x1="186" y1="298" x2="160" y2="273" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <rect x="312" y="276" width="96" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="360" y="303" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums"></text>
+    <line x1="312" y1="298" x2="286" y2="298" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <rect x="438" y="276" width="96" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="486" y="303" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums"></text>
+    <line x1="438" y1="298" x2="412" y2="298" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+</svg>

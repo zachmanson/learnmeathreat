@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="340" viewBox="0 0 620 340">
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a2e" /></marker></defs>
+    <text x="20" y="36" font-family="Georgia, serif" font-size="15" fill="#1a1a2e" >(a)</text>
+    <rect x="70" y="79" width="130" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="135" y="106" font-family="Georgia, serif" font-size="14" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">block 970,800</text>
+    <line x1="70" y1="101" x2="42" y2="101" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <text x="20" y="106" font-family="Georgia, serif" font-size="18" fill="#1a1a2e" >…</text>
+    <rect x="270" y="46" width="130" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="335" y="73" font-family="Georgia, serif" font-size="14" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">MARA's block</text>
+    <rect x="270" y="112" width="130" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="335" y="139" font-family="Georgia, serif" font-size="14" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">Foundry's block</text>
+    <line x1="270" y1="68" x2="204" y2="93" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <line x1="270" y1="134" x2="204" y2="109" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <text x="20" y="200" font-family="Georgia, serif" font-size="15" fill="#1a1a2e" >(b)</text>
+    <rect x="70" y="243" width="130" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="135" y="270" font-family="Georgia, serif" font-size="14" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">block 970,800</text>
+    <line x1="70" y1="265" x2="42" y2="265" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <text x="20" y="270" font-family="Georgia, serif" font-size="18" fill="#1a1a2e" >…</text>
+    <rect x="270" y="210" width="130" height="44" rx="6" fill="#1a1a2e" fill-opacity="0.12" stroke="#1a1a2e" stroke-width="1.6" stroke-dasharray="5 3" />
+    <text x="335" y="237" font-family="Georgia, serif" font-size="14" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">MARA's block</text>
+    <rect x="270" y="276" width="130" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="335" y="303" font-family="Georgia, serif" font-size="14" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">Foundry's block</text>
+    <line x1="270" y1="232" x2="204" y2="257" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <line x1="270" y1="298" x2="204" y2="273" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <rect x="470" y="276" width="130" height="44" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6"  />
+    <text x="535" y="303" font-family="Georgia, serif" font-size="14" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">next block</text>
+    <line x1="470" y1="298" x2="404" y2="298" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+</svg>

@@ -43,6 +43,8 @@ Symbol conventions for every post on the site. `/revisepost` checks drafts again
 | $F$ | ECDSA's point-to-integer map, $(x, y) \mapsto x \bmod n$ | digital-signatures |
 | $I$ | Schnorr's one-time point, $I = kG$ | digital-signatures |
 | $\tau$ | Target: the 256-bit number a block hash must not be above, encoded in `nBits` | proof-of-work |
+| $\alpha$ | Attacker's fraction of the network's hashrate | forks |
+| $\rho$ | Stale rate: the fraction of blocks that go stale | forks |
 
 ## Reserved for later
 
