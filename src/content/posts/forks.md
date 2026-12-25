@@ -4,7 +4,7 @@ date: 2026-10-02
 tags: ["Bitcoin"]
 excerpt: "What happens when the network ends up with two different blockchains, how someone with enough hashes could undo a payment, and how Bitcoin's rules get changed without anyone in charge."
 slug: forks
-draft: true
+draft: false
 ---
 
 When I went through Proof-of-Work, I admitted that it [doesn't settle everything](/posts/proof-of-work/). Two miners can find a proof-of-work at roughly the same time, in which case the network has two blocks with the same `hashPrevBlock` again. I said the tie gets settled once someone adds another block to one of them, but I didn't say what happens to the other block, or to the transactions in it.
@@ -204,7 +204,7 @@ A soft fork does need most of the hashrate to come from miners who check the new
 
 This is why soft forks are switched on by having miners say they support them first. The new software comes with the new rules turned off, and only starts checking them once enough blocks show support. I mentioned [the switches in `nVersion`](/posts/blocks-and-the-blockchain/) when I went through blocks, and SegWit's switch had to be on in 1,916 out of 2,016 blocks, which is 95% \cite{LLW15}. Support gets counted in the same 2,016-block periods that the target changes in. Once one of those periods has enough blocks with the switch on, the change is *locked in*, meaning it's going to switch on no matter what happens after. It switches on one period later, so anyone who hasn't upgraded yet has about two weeks to do it \cite{WTM+15}.
 
-The most recent soft fork (at the time of writing) was Taproot, which added the [Taproot locking scripts](/posts/locking-scripts/). <!-- VERIFY still true as of publishing --> Its switch was bit 2 of `nVersion`, counting from 0 at the rightmost bit, and it needed 90% of the blocks in a period instead of 95% \cite{Bit21}. [Block 687,284](https://mempool.space/block/00000000000000000001fed67d51f261ca3ca19fb281e52c6173f1c5f889c84e), from the period where Taproot got that support, has an `nVersion` of `0x2000e004`. Each hex digit is 4 bits, so the last digit holds bits 0 to 3. That digit is 4, or `0100` in binary, which means bit 2 is on. The `2` at the front is `0010`, which starts with the top 3 bits, `001`, and the `e` is three of the extra bits that whoever builds the block can set freely.
+The most recent soft fork (at the time of writing) was Taproot, which added the [Taproot locking scripts](/posts/locking-scripts/). Its switch was bit 2 of `nVersion`, counting from 0 at the rightmost bit, and it needed 90% of the blocks in a period instead of 95% \cite{Bit21}. [Block 687,284](https://mempool.space/block/00000000000000000001fed67d51f261ca3ca19fb281e52c6173f1c5f889c84e), from the period where Taproot got that support, has an `nVersion` of `0x2000e004`. Each hex digit is 4 bits, so the last digit holds bits 0 to 3. That digit is 4, or `0100` in binary, which means bit 2 is on. The `2` at the front is `0010`, which starts with the top 3 bits, `001`, and the `e` is three of the extra bits that whoever builds the block can set freely.
 
 Taproot got enough support in June 2021, which locked it in \cite{Bit21b}, but it didn't switch on one period later like SegWit did. The release of Bitcoin Core that added Taproot also set the earliest block it could switch on at, block 709,632, so that's where it switched on, in November 2021 \cite{Bit21} \cite{WNT20a}.
 
