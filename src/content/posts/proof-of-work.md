@@ -44,7 +44,7 @@ a node that has to choose between different blockchains chooses the one whose pu
 This post is mostly about the first rule, and you've actually already seen the puzzle. It's the rule I just told you to ignore, that a block hash has to start with a lot of zeros. Each guess means changing something in your candidate block's header, like `nNonce`, and hashing the header again to see if you got enough of them. You're stuck guessing because the outputs of $\operatorname{SHA-256}$ are [unpredictable](/posts/hash-functions/), so the only way to find out what a header hashes to is to hash it.
 
 :::note
-Satoshi didn't invent this kind of puzzle. The Bitcoin paper says it uses "a proof-of-work system similar to Adam Back's Hashcash" \cite{Nak08}. Back proposed Hashcash in 1997 to cut down on spam email \cite{Bac02}. The idea was that before sending an email, your computer would find a hash that started with a certain number of zero bits, and whoever received the email could check it with a single hash. That's nothing for one email, but it adds up fast for someone sending millions of them. Spam is basically the same problem as a Sybil attack, since it's one person acting like lots of different senders.
+Satoshi didn't invent this kind of puzzle. The Bitcoin whitepaper says it uses "a proof-of-work system similar to Adam Back's Hashcash" \cite{Nak08}. Back proposed Hashcash in 1997 to cut down on spam email \cite{Bac02}. The idea was that before sending an email, your computer would find a hash that started with a certain number of zero bits, and whoever received the email could check it with a single hash. That's nothing for one email, but it adds up fast for someone sending millions of them. Spam is basically the same problem as a Sybil attack, since it's one person acting like lots of different senders.
 :::
 
 The puzzle is also what makes old blocks hard to change. Remember that to swap out a payment in block 970,700, you'd have to rebuild that block and every block after it. If blocks were free to build, that would take a fraction of a second. With Proof-of-Work, every one of those rebuilt blocks needs its own solution.
@@ -55,14 +55,14 @@ To be fair, the puzzle doesn't settle everything. Two people can still solve it 
 
 "A lot of zeros" is a bit vague, so I'm going to make this more exact. Recall that one of the six fields in a [block header](/posts/blocks-and-the-blockchain/) is `nBits`, which encodes a 256-bit number called the target. I'll write the target as $\tau$. A block hash is also 256 bits, so you can read it as a number too, and the actual rule is that this number can't be above $\tau$.
 
-I'll call this rule the PoW condition, and formally it looks like this.
+I'll call this rule the PoW condition and define it formally.
 
 :::definition
 **PoW condition:** A block header satisfies the Proof-of-Work (PoW) condition if
 $$
 \operatorname{SHA-256}^2(\operatorname{bytes}(\text{header})) \leq \tau,
 $$
-where the hash is read as a 256-bit number (with its bytes reversed, the same way block hashes are printed), and $\tau$ is the 256-bit target encoded in the header's `nBits`. A block header that satisfies this condition is called a *proof-of-work*.
+meaning its hash, read as a 256-bit number (with its bytes reversed, the same way block hashes are printed), isn't above the 256-bit target $\tau$ encoded in the header's `nBits`. A block header that satisfies this condition is called a *proof-of-work*.
 :::
 
 :::note

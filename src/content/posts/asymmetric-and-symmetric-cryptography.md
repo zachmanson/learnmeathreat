@@ -262,7 +262,7 @@ $$
 \lambda = (3 - 0)(4 - 1)^{-1} \equiv (3)(5) \equiv 1 \pmod{7}.
 $$
 
-In general, the equation of this line is written as
+In general, this line is
 
 $$
 y = \lambda(x - x_1) + y_1 = \lambda x + \underbrace{y_1 - \lambda x_1}_{b} = \lambda x + b.

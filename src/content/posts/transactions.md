@@ -65,11 +65,11 @@ The input spends output 1 of an earlier transaction. That UTXO was worth 98,254,
 
 ## Where does the `txid` come from?
 
-So far the `txid` has just been a long string of hex digits that points to an earlier transaction. It's actually that transaction hashed twice with $\operatorname{SHA-256}$ \cite{LLW15}. A transaction's `txid` is
+So far the `txid` has just been a long string of hex digits that points to an earlier transaction. It's actually that transaction hashed twice with $\operatorname{SHA-256}$ \cite{LLW15},
 $$
 \texttt{txid} = \operatorname{SHA-256}(\operatorname{SHA-256}(\operatorname{bytes}(\text{transaction without its witnesses}))),
 $$
-where $\operatorname{bytes}(x)$ is $x$ [serialized](/posts/keys-and-addresses/), field by field in the order of the definition. The witnesses are left out on purpose. The reason has to do with signatures, so I'll come back to it once we get to what gets signed.
+with $\operatorname{bytes}(x)$ being $x$ [serialized](/posts/keys-and-addresses/), field by field in the order of the definition. The witnesses are left out on purpose. The reason has to do with signatures, so I'll come back to it once we get to what gets signed.
 
 :::note
 Hashing twice with $\operatorname{SHA-256}$ comes up so often in Bitcoin that from now on I'll write it as
@@ -194,11 +194,11 @@ That's 107 bytes, and adding the two marker bytes gives 109, which is exactly th
 
 ## Weight
 
-So how does SegWit actually fit more into a block? It changes how a transaction's size gets counted. A transaction's *weight* is
+So how does SegWit actually fit more into a block? It changes how a transaction's size gets counted. A transaction's *weight*,
 $$
-\text{weight} = 4 \times (\text{bytes without witnesses}) + (\text{witness bytes}),
+4 \times (\text{bytes without witnesses}) + (\text{witness bytes}),
 $$
-so a witness byte counts for a quarter of what any other byte does. A block can hold up to 4 million weight units. This sounds like an arbitrary number, but old nodes only ever see the bytes without witnesses, and at 4 weight units each, those can never add up to more than 1 MB. So old nodes never see a block over the old limit. Dividing weight by 4 and rounding up gives the size in *virtual bytes* \cite{LLW15}. For the example, counting the two marker bytes with the witness, the weight is
+counts a witness byte for a quarter of what any other byte counts for. A block can hold up to 4 million weight units. This sounds like an arbitrary number, but old nodes only ever see the bytes without witnesses, and at 4 weight units each, those can never add up to more than 1 MB. So old nodes never see a block over the old limit. Dividing weight by 4 and rounding up gives the size in *virtual bytes* \cite{LLW15}. For the example, counting the two marker bytes with the witness, the weight is
 $$
 4 \times 113 + 109 = 561,
 $$

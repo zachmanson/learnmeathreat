@@ -223,7 +223,7 @@ Procedure:
 3. **return** $b$.
 :::
 
-Similar to ECDSA, Schnorr has the same idea with $\texttt{Vrfy}$: reconstruct something from the signature and public key, then check it matches. For example, substituting $P = dG$:
+Similar to ECDSA, Schnorr has the same idea with $\texttt{Vrfy}$: reconstruct something from the signature and public key, then check it matches. For example, substituting $P = dG$ gives
 
 $$
 sG - rP = (rd + k)G - rdG = kG = I.
