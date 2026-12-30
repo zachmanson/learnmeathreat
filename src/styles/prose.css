@@ -36,7 +36,11 @@ h3:hover .heading-anchor,
 /* --- Math (CONT-02) --- */
 
 .katex-display {
-  margin: var(--space-lg) 0;
+  /* The padding gives tall fractions room: overflow-y: hidden below clips at
+     the padding edge, and without it the tops of numerators get cut off.
+     Margin + padding together add up to --space-lg. */
+  margin: var(--space-md) 0;
+  padding: var(--space-sm) 0;
   /* hidden, not auto: an equation that's too wide gets shrunk to fit by
      the fitDisplayMath script in [slug].astro rather than scrolled, and
      `overflow-x: auto` shows a persistent scrollbar-track gutter on
@@ -64,6 +68,14 @@ h3:hover .heading-anchor,
 .katex {
   font-size: 1em;
   color: var(--text);
+}
+
+/* KaTeX's own default size. Its font is drawn smaller than the body font at
+   the same font-size, so at 1em an equation on its own line looks smaller
+   than the text around it. Inline math stays at 1em to keep line spacing
+   even. */
+.katex-display > .katex {
+  font-size: 1.21em;
 }
 
 /* global.css sets `* { box-sizing: border-box }` site-wide. KaTeX's own

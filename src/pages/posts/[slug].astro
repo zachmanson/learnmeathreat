@@ -98,13 +98,18 @@ if (post.data.section) {
     let left = Infinity;
     let right = -Infinity;
     function visit(el) {
+      // Only leaves (and clipped wrappers) count. Display-mode wrappers
+      // like .katex-html are display: block, so they're always as wide as
+      // the column, and counting them would shrink every equation.
+      if (el.children.length > 0 && getComputedStyle(el).overflow !== 'hidden') {
+        for (const child of el.children) visit(child);
+        return;
+      }
       const rect = el.getBoundingClientRect();
       if (rect.width > 0 || rect.height > 0) {
         if (rect.left < left) left = rect.left;
         if (rect.right > right) right = rect.right;
       }
-      if (getComputedStyle(el).overflow === 'hidden') return;
-      for (const child of el.children) visit(child);
     }
     for (const child of root.children) visit(child);
     return isFinite(left) ? { left, right } : null;
@@ -129,9 +134,12 @@ if (post.data.section) {
       const tagEl = display.parentElement.querySelector(':scope > .eq-tag');
       const tagZone = tagEl ? tagEl.getBoundingClientRect().width + 8 : 0;
       const availableWidth = containerRect.width - tagZone;
-      if (bounds.right - bounds.left <= availableWidth) continue;
+      // Centred equations that end before the tag are already fine. One
+      // that would fit but reaches into the tag only gets shifted left.
+      const width = bounds.right - bounds.left;
+      if (width <= availableWidth && bounds.right <= containerRect.left + availableWidth) continue;
 
-      const scale = availableWidth / (bounds.right - bounds.left);
+      const scale = Math.min(1, availableWidth / width);
       const naturalCenter = (bounds.left + bounds.right) / 2;
       const desiredCenter = containerRect.left + availableWidth / 2;
 
