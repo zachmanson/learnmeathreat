@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # playwright MCP debugging artifacts
 .playwright-mcp/
+
+# local issue tracker and scratch notes
+.scratch/
