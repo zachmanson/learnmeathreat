@@ -55,4 +55,5 @@ Symbol conventions for every post on the site. `/revisepost` checks drafts again
 ## Known exceptions
 
 - $k$ is also the symmetric key in the symmetric encryption definition (Katz–Lindell's notation). It's confined to that section and never comes back, so it stays.
+- $c$ is also a complex scalar in the quantum posts (the vector space and inner product definitions in quantum-mechanics), with $c_1, c_2$ for a pair, since $d$ is the private key. Ciphertext never comes up in the quantum posts, so they don't clash; don't use $c$ for a scalar in a post that also has a ciphertext.
 - Quantum computing papers use $n$ for the number of qubits. $n$ is taken, so pick a different letter when the quantum posts start.

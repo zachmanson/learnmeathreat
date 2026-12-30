@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a2e" /></marker></defs>
+    <!-- source -->
+    <rect x="20" y="272" width="80" height="36" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6" />
+    <text x="60" y="295" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle">source</text>
+    <!-- beams -->
+    <line x1="100" y1="290" x2="170" y2="290" stroke="#1a1a2e" stroke-width="1.2" />
+    <line x1="100" y1="290" x2="140" y2="290" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <line x1="170" y1="290" x2="470" y2="290" stroke="#1a1a2e" stroke-width="1.2" />
+    <line x1="170" y1="290" x2="325" y2="290" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <line x1="170" y1="290" x2="170" y2="110" stroke="#1a1a2e" stroke-width="1.2" />
+    <line x1="170" y1="290" x2="170" y2="195" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <line x1="170" y1="110" x2="470" y2="110" stroke="#1a1a2e" stroke-width="1.2" />
+    <line x1="170" y1="110" x2="325" y2="110" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <line x1="470" y1="290" x2="470" y2="110" stroke="#1a1a2e" stroke-width="1.2" />
+    <line x1="470" y1="290" x2="470" y2="195" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <line x1="470" y1="110" x2="550" y2="110" stroke="#1a1a2e" stroke-width="1.2" />
+    <line x1="470" y1="110" x2="515" y2="110" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <line x1="470" y1="110" x2="470" y2="66" stroke="#1a1a2e" stroke-width="1.2" />
+    <line x1="470" y1="110" x2="470" y2="85" stroke="#1a1a2e" stroke-width="1.2" marker-end="url(#arrow)" />
+    <!-- beam splitters (thin outlined plates) -->
+    <polygon points="152,302 182,272 188,278 158,308" fill="none" stroke="#1a1a2e" stroke-width="1.4" />
+    <polygon points="452,122 482,92 488,98 458,128" fill="none" stroke="#1a1a2e" stroke-width="1.4" />
+    <!-- mirrors (thick solid lines) -->
+    <line x1="152" y1="128" x2="188" y2="92" stroke="#1a1a2e" stroke-width="5" />
+    <line x1="452" y1="308" x2="488" y2="272" stroke="#1a1a2e" stroke-width="5" />
+    <!-- detectors -->
+    <rect x="550" y="92" width="80" height="36" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6" />
+    <text x="590" y="115" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">detector 0</text>
+    <rect x="430" y="30" width="80" height="36" rx="6" fill="none" stroke="#1a1a2e" stroke-width="1.6" />
+    <text x="470" y="53" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">detector 1</text>
+    <!-- path labels -->
+    <text x="320" y="318" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="middle" style="font-variant-numeric: lining-nums">path 0</text>
+    <text x="150" y="205" font-family="Georgia, serif" font-size="13" fill="#1a1a2e" font-style="italic" text-anchor="end" style="font-variant-numeric: lining-nums">path 1</text>
+</svg>
