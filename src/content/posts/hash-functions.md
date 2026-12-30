@@ -22,7 +22,7 @@ Hash functions are simply functions that take inputs of any length and give a fi
 :::definition
 **Hash function:** The $\ell$-bit hash of a bitstring of arbitrary size is the uniformly distributed mapping  \cite{GGF17}
 $$
-\operatorname{hash} : \{0, 1\}^* \to \{0, 1\}^\ell : s \mapsto \operatorname{hash}(s).
+\operatorname{hash} : \{0, 1\}^* \to \{0, 1\}^\ell, \quad s \mapsto \operatorname{hash}(s).
 $$
 :::
 
