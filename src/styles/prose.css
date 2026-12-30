@@ -112,6 +112,18 @@ th {
   background: var(--surface);
 }
 
+/* Full-size cells make a 4-column table wider than a phone screen. */
+@media (max-width: 600px) {
+  table {
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: var(--space-xs);
+  }
+}
+
 /* --- Equation numbering (\label/\ref - see CONTEXT.md "Label") --- */
 
 .katex-display-wrapper {
@@ -144,8 +156,11 @@ pre {
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
   font-size: 14px;
   line-height: 1.5;
-  white-space: pre;
-  overflow-x: auto;
+  /* Long lines wrap instead of scrolling sideways. !important because Shiki
+     puts overflow-x: auto inline on the <pre>. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: visible !important;
 }
 
 code {

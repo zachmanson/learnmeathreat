@@ -44,6 +44,10 @@ body {
   font-size: 18px;
   font-weight: 400;
   line-height: 1.6;
+  /* The page never scrolls sideways: a long unbroken string (mostly URLs in
+     the references) wraps instead. break-word rather than anywhere, so table
+     columns don't get squeezed until ordinary words split. */
+  overflow-wrap: break-word;
 }
 
 code,
@@ -54,7 +58,7 @@ pre {
 
 /* Long unbroken inline code (hex keys and hashes) would otherwise push the
    page wider than the content column, especially in table cells and on
-   phones. Code blocks (pre) scroll instead, so they're excluded. */
+   phones. Code blocks (pre) have their own wrapping rule in prose.css. */
 :not(pre) > code {
   overflow-wrap: anywhere;
 }

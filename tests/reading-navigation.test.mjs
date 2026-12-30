@@ -359,3 +359,12 @@ test('21. serif exception stays scoped', () => {
     'expected the Newsreader block selector to be .left-nav summary a'
   );
 });
+
+test('22. long URLs and code lines wrap instead of scrolling sideways', () => {
+  const read = (name) => readFileSync(path.join(repoRoot, 'src', 'styles', name), 'utf-8');
+  const bodyRule = read('global.css').match(/^body\s*\{[^}]*\}/m)?.[0] ?? '';
+  const preRule = read('prose.css').match(/^pre\s*\{[^}]*\}/m)?.[0] ?? '';
+  assert.match(bodyRule, /overflow-wrap:\s*break-word/, 'expected body to wrap long unbroken strings');
+  assert.match(preRule, /white-space:\s*pre-wrap/, 'expected code blocks to wrap long lines');
+  assert.match(preRule, /overflow-wrap:\s*anywhere/, 'expected code blocks to break long hashes');
+});
