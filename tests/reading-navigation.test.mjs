@@ -71,9 +71,9 @@ test('3. chapters render as native details/summary accordions', () => {
   assert.ok(navRegion.includes('<details'), 'expected at least one <details> in left-nav');
   assert.ok(navRegion.includes('<summary'), 'expected at least one <summary> in left-nav');
   const summaryCount = (navRegion.match(/<summary/g) || []).length;
-  // Three chapters exist in the current content: Cryptography, Quantum
-  // Algorithms (test fixtures) and Bitcoin.
-  assert.equal(summaryCount, 3, `expected 3 distinct chapters, found ${summaryCount}`);
+  // Four chapters exist in the current content: Cryptography, Quantum
+  // Algorithms (test fixtures), Bitcoin and Quantum Computing.
+  assert.equal(summaryCount, 4, `expected 4 distinct chapters, found ${summaryCount}`);
 });
 
 test("4. the current post's chapter is open and its link marked", () => {
