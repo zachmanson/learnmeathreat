@@ -340,7 +340,7 @@ test('19. mini-ToC on the section page', () => {
 });
 
 test('20. mini-ToC absent on non-section posts', () => {
-  const sectionSlugs = ['cryptography', 'bitcoin'];
+  const sectionSlugs = ['cryptography', 'bitcoin', 'quantum-computing'];
   const slugs = nonDraftPostSlugs().filter((slug) => !sectionSlugs.includes(slug));
   for (const slug of slugs) {
     const html = readHtml(`posts/${slug}/index.html`);

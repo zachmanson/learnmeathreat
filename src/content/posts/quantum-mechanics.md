@@ -4,7 +4,7 @@ date: 2026-12-26
 tags: ["Quantum Computing"]
 excerpt: "The parts of quantum mechanics a quantum computer is built on: states, how they change, what happens when you measure them, and why amplitudes can cancel when probabilities can't."
 slug: quantum-mechanics
-draft: true
+draft: false
 ---
 
 I'm going to warn you now that this is a long post, and it's a lot denser than anything in the last two sections. I'm going to cover the quantum mechanics you need for the basics of quantum computing, and for Grover's algorithm and Shor's algorithm later on, so that you can eventually understand where the quantum threats to Bitcoin (and perhaps other cryptocurrencies) come from. This isn't a tutorial on quantum mechanics as a whole, and if you're looking for one, there's plenty of material out there. I'm only going to go through the few parts that matter here, but I want to go through them properly, so bear with me.
