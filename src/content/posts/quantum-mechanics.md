@@ -155,7 +155,7 @@ Multiplying this by a column vector $v \in \mathbb{C}^D$ gives $\sum_x \overline
 For a column vector $\psi \in \mathbb{C}^D$, we write $|\psi\rangle$ (a *ket*) for $\psi$ itself, and $\langle \psi|$ (a *bra*) for its conjugate transpose $|\psi\rangle^\dagger$. For $|\phi\rangle, |\psi\rangle \in \mathbb{C}^D$, we write $\langle \phi | \psi \rangle$ for the inner product $\langle \phi| \, |\psi\rangle$.
 :::
 
-The label inside the ket or bra is just a name, and it can be anything. Greek letters like $\psi$ and $\phi$ are the usual labels in quantum mechanics, but you'll also see numbers and words in there. The inner product is a row vector times a column vector, so it's a single number, and the bra and the ket merge into a "bra-ket". (The names come from splitting the word *bracket* in two, with the c getting dropped.)
+The label inside the ket or bra is just a name, and it can be anything. Greek letters like $\psi$ and $\phi$ are the usual labels in quantum mechanics, but you'll also see numbers and words in there. The inner product is a row vector times a column vector, so it's a single number, and the bra and the ket merge into a "bra-ket".
 
 The basis we'll use the most is what your linear algebra course probably called the standard basis. In quantum computing it's called the *computational basis*, and it's written $|0\rangle, |1\rangle, \dots, |D - 1\rangle$, where $|x\rangle$ is the vector with a 1 in entry $x$ and 0 everywhere else (counting from 0). For $D = 2$, that's
 $$
@@ -217,7 +217,7 @@ If you apply a unitary $U$ to both $|\phi\rangle$ and $|\psi\rangle$, the bra $\
 $$
 \langle \phi | U^\dagger U | \psi \rangle = \langle \phi | \mathbb{I} | \psi \rangle = \langle \phi | \psi \rangle,
 $$
-which is the same as before. Lengths come from inner products, so they stay the same too, and a unit vector goes to a unit vector. You can think of unitaries as the complex version of rotations and reflections. You can also always undo one, since the inverse of $U$ is just $U^\dagger$.
+which is the same as before. Lengths come from inner products, so they stay the same too, and a unit vector goes to a unit vector. You can think of unitaries as the complex version of rotations and reflections. Every unitary is also *reversible*, meaning you can always get back the state you started with, since the inverse of $U$ is just $U^\dagger$.
 
 The quickest way to check that a matrix is unitary is usually to look at its columns, since the entries of $U^\dagger U$ are just the inner products of the columns of $U$ with each other. So a square matrix is unitary exactly when its columns are an orthonormal basis. For example, take
 $$
@@ -233,7 +233,7 @@ The second postulate says how a state changes over time while the system is isol
 
 Why does it have to be unitary? The state has to be a unit vector before and after, whatever state you started with, and it turns out that the only matrices that send every unit vector to a unit vector are the unitary ones (I won't prove that here). In physics, you'd find $U$ by solving an equation for whatever is acting on the system (the Schrödinger equation), but for quantum computing we only care about $U$ itself.
 
-Since $U$ is a matrix, it's linear, so if you know what it does to each basis vector, you know what it does to every superposition of them. Also, since you can always undo $U$, an isolated system never loses any information about the state it started in.
+Since $U$ is a matrix, it's linear, so if you know what it does to each basis vector, you know what it does to every superposition of them. Also, since $U$ is reversible, an isolated system never loses any information about the state it started in.
 
 For the interferometer, each beam splitter is a unitary on $\mathbb{C}^2$, and I'll use $H$ for both of them. I didn't just pick $H$ because it gives the right answer. A beam splitter sends half the photons each way, so all of its entries need to have the same modulus, and its columns have to be orthogonal, which can't happen if every entry is positive. $H$ is about the simplest matrix that does both, and the orthogonal columns are where its minus sign comes from. A photon coming in from the source is in state $|0\rangle$, and it comes out of the first beam splitter in state $H|0\rangle = |+\rangle$ (the first column of $H$), so it has amplitude $\frac{1}{\sqrt{2}}$ for each path.
 
@@ -243,7 +243,7 @@ The matrix for a real beam splitter depends on how it was built, and it often ha
 
 ## Measurement
 
-Every change in postulate 2 can be undone, but there's no way to un-click a detector once a photon has hit it. So a detector clicking can't be a unitary, and it needs a postulate of its own.
+Every change in postulate 2 is reversible, but there's no way to un-click a detector once a photon has hit it. So a detector clicking can't be a unitary, and it needs a postulate of its own.
 
 :::definition
 **Postulate 3 (measurement):** Measuring a system in state $|\psi\rangle \in \mathbb{C}^D$ in the computational basis is the destructive mapping
@@ -323,7 +323,7 @@ so the tensor product of two unit vectors is another unit vector, which we need 
 **Postulate 4 (composite systems):** The state space of a system made of two parts, with state spaces $\mathscr{H}_1$ and $\mathscr{H}_2$, is $\mathscr{H}_1 \otimes \mathscr{H}_2$. If the first part is in state $|u\rangle$ and the second is in state $|v\rangle$, the state of the whole system is $|u\rangle \otimes |v\rangle$ \cite{NiCh10}.
 :::
 
-The same goes for more than two parts, one tensor product after another. Notice that the dimensions multiply, so every part with a 2-dimensional state space doubles the dimension of the whole system. If you have $w$ of these parts, the state space has dimension $2^w$. Its computational basis vectors are $|x_1\rangle|x_2\rangle \cdots |x_w\rangle$, with each $x_j$ being 0 or 1, so a state has $2^w$ amplitudes, one for every $w$-bit string. You can also read the string as a number in binary, which gives you the label we've been using up to now. For example, 101 is 5 in binary, so in $\mathbb{C}^8$,
+The same goes for more than two parts, one tensor product after another. Notice that the dimensions multiply, so every part with a 2-dimensional state space doubles the dimension of the whole system. If you have $n$ of these parts, the state space has dimension $2^n$. Its computational basis vectors are $|x_1\rangle|x_2\rangle \cdots |x_n\rangle$, with each $x_j$ being 0 or 1, so a state has $2^n$ amplitudes, one for every $n$-bit string. You can also read the string as a number in binary, which gives you the label we've been using up to now. For example, 101 is 5 in binary, so in $\mathbb{C}^8$,
 $$
 |1\rangle|0\rangle|1\rangle = |5\rangle.
 $$
@@ -390,12 +390,12 @@ is entangled. If it were $(u_0|0\rangle + u_1|1\rangle) \otimes (v_0|0\rangle + 
 
 You can also see that the two parts are entangled by measuring one of them. If you measure the first part of this state and get 0, the second part is left in the state $|0\rangle$, so you know that measuring it will give 0 as well. If you get 1 instead, the second part is left in the state $|1\rangle$. With a product state $|u\rangle \otimes |v\rangle$, the second part is left in the state $|v\rangle$ no matter what you get for the first part.
 
-Entanglement leads to a lot of strange physics, but the part that matters for us is how many numbers it takes to write a state down. If a system has $w$ parts that each have a 2-dimensional state space, and its state is just a tensor product of one state per part, it's described by $w$ vectors of 2 complex numbers each, so $2w$ numbers in total, while an entangled state can need all $2^w$ amplitudes. For $w = 300$, that's the difference between 600 numbers and about $2 \times 10^{90}$ of them, and there are only around $10^{80}$ atoms in the observable universe, so good luck writing them all down.
+Entanglement leads to a lot of strange physics, but the part that matters for us is how many numbers it takes to write a state down. If a system has $n$ parts that each have a 2-dimensional state space, and its state is just a tensor product of one state per part, it's described by $n$ vectors of 2 complex numbers each, so $2n$ numbers in total, while an entangled state can need all $2^n$ amplitudes. For $n = 300$, that's the difference between 600 numbers and about $2 \times 10^{90}$ of them, and there are only around $10^{80}$ atoms in the observable universe, so good luck writing them all down.
 
 The parts can be a little entangled without it getting that bad. If you can split them into groups of 3 at every step, say, with no entanglement between the groups, each group only needs $2^3 = 8$ amplitudes, and a normal computer can keep track of that without much work. So if a quantum computer (with no errors) is going to do something exponentially faster than a normal one, it has to entangle more and more of its parts together as the problem gets bigger \cite{JoLi03}. Once it does, nobody knows a way for a normal computer to keep up in general.
 
 :::note
-Having $2^w$ amplitudes doesn't mean you can read $2^w$ numbers out of the state. If you measure all $w$ parts in the computational basis, you get one $w$-bit string and nothing else, the same as with any other measurement.
+Having $2^n$ amplitudes doesn't mean you can read $2^n$ numbers out of the state. If you measure all $n$ parts in the computational basis, you get one $n$-bit string and nothing else, the same as with any other measurement.
 :::
 
 So, back to the photon from the start: how can opening a second path stop detector 1 from clicking? If each photon just took one path and the other path made no difference to it, that couldn't happen, since probabilities are never negative, and a second path could only make detector 1 click more often. Amplitudes can cancel each other out, though, and the rest of the math in this post is there to keep track of them.
