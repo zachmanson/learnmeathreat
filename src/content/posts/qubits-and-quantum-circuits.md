@@ -276,13 +276,22 @@ For the photon, this would be like having something in the interferometer that r
 
 The fix is to put the ancilla back to $|0\rangle$ before the second $H$. In this circuit, that's just another CNOT, since XORing the same bit on twice gets you back to 0. Now the ancilla is $|0\rangle$ in both terms, so the amplitudes cancel like they did when there was no ancilla at all.
 
-We can do the same thing for the AND of three bits. Every gate is reversible, so we could run the whole circuit backwards, undoing the gates one at a time starting from the last one. That would get the ancilla back to $|0\rangle$, but it would undo the answer too. So we only undo the part that wrote onto the ancilla, and we wait until the answer is on the output qubit to do it. This is called *uncomputing*. If the output qubit starts out as $|y\rangle$, the steps are
+We can do the same thing for the AND of three bits. Every gate is reversible, so we could run the whole circuit backwards, undoing the gates one at a time starting from the last one. That would get the ancilla back to $|0\rangle$, but it would undo the answer too. So we only undo the part that wrote onto the ancilla, and we wait until the answer is on the output qubit to do it. This is called *uncomputing*. Here's the whole thing, with the output qubit starting out as $|y\rangle$.
 
-1. Apply a Toffoli gate with $x_1$ and $x_2$ as the controls and the ancilla as the target. The ancilla now holds $x_1 \operatorname{AND} x_2$.
-2. Apply a Toffoli gate with the ancilla and $x_3$ as the controls and the output qubit as the target. The output qubit goes from $y$ to $y \oplus f(x)$.
-3. Do step 1 again. This XORs $x_1 \operatorname{AND} x_2$ onto the ancilla a second time, so the ancilla goes back to $|0\rangle$.
+:::algorithm[AND of three bits]
+Input: $|x_1\rangle|x_2\rangle|x_3\rangle|y\rangle$ for $x_1, x_2, x_3, y \in \{0, 1\}$
+Output: $|x_1\rangle|x_2\rangle|x_3\rangle|y \oplus (x_1 \operatorname{AND} x_2 \operatorname{AND} x_3)\rangle$
+Procedure:
+1. Start an ancilla in the state $|0\rangle$.
+2. Apply a Toffoli gate with $x_1$ and $x_2$ as the controls and the ancilla as the target.
+3. Apply a Toffoli gate with the ancilla and $x_3$ as the controls and the output qubit as the target.
+4. Apply the Toffoli gate from step 2 again.
+5. **return** the input qubits and the output qubit.
+:::
 
-For example, say the input is 111 and the output qubit starts out as $|0\rangle$. Step 1 flips the ancilla to 1, step 2 flips the output qubit to 1, and step 3 flips the ancilla back to 0. Step 3 doesn't touch the output qubit, so the answer is still there. For any input, with the ancilla written between the input and the output, the circuit does
+After step 2, the ancilla holds $x_1 \operatorname{AND} x_2$. Step 3 takes the output qubit from $y$ to $y \oplus f(x)$, and step 4 XORs $x_1 \operatorname{AND} x_2$ onto the ancilla a second time, so the ancilla goes back to $|0\rangle$.
+
+For example, say the input is 111 and the output qubit starts out as $|0\rangle$. Step 2 flips the ancilla to 1, step 3 flips the output qubit to 1, and step 4 flips the ancilla back to 0. Step 4 doesn't touch the output qubit, so the answer is still there. For any input, with the ancilla written between the input and the output, the circuit does
 $$
 |x\rangle|0\rangle|y\rangle \mapsto |x\rangle|0\rangle|y \oplus f(x)\rangle.
 $$
@@ -327,21 +336,28 @@ Q_f |x\rangle|-\rangle = (-1)^{f(x)} |x\rangle|-\rangle.
 $$
 The output qubit is in the state $|-\rangle$ whether $f(x)$ is 0 or 1, so it isn't a label anymore, and $f(x)$ is now in the sign. This trick is called *phase kickback*, and it works for any $f$ with one output bit, no matter how many input bits it has.
 
-If you only run this on one input, that sign is a [global phase](/posts/quantum-mechanics/), so no measurement could ever tell you that it's there. With a superposition, though, the $|0\rangle$ term gets the sign for $f(0)$ and the $|1\rangle$ term gets the sign for $f(1)$, and if those two are different, you have a relative phase, which you can measure. That's the whole idea of the algorithm. You start with two qubits in the state $|0\rangle|0\rangle$, where the first is the input and the second is the output, and then
+If you only run this on one input, that sign is a [global phase](/posts/quantum-mechanics/), so no measurement could ever tell you that it's there. With a superposition, though, the $|0\rangle$ term gets the sign for $f(0)$ and the $|1\rangle$ term gets the sign for $f(1)$, and if those two are different, you have a relative phase, which you can measure. That's the whole idea of the algorithm, with the first qubit as the input and the second as the output.
 
-1. Apply $H$ to the first qubit, which puts it in the state $|+\rangle$.
-2. Apply $X$ and then $H$ to the second qubit. $X$ turns $|0\rangle$ into $|1\rangle$, and $H$ turns that into $|-\rangle$.
-3. Apply $Q_f$ to both qubits. This is the only query.
-4. Apply $H$ to the first qubit again.
-5. Measure the first qubit.
+:::algorithm[Deutsch's algorithm]
+Input: The gate $Q_f$ for a function $f : \{0, 1\} \to \{0, 1\}$
+Output: $b \in \{0, 1\}$, with $b = 0$ if $f(0) = f(1)$ and $b = 1$ if $f(0) \neq f(1)$
+Procedure:
+1. Start two qubits in the state $|0\rangle|0\rangle$.
+2. Apply $H$ to the first qubit.
+3. Apply $X$ and then $H$ to the second qubit.
+4. Apply $Q_f$ to both qubits.
+5. Apply $H$ to the first qubit.
+6. Measure the first qubit to get $b$.
+7. **return** $b$.
+:::
 
-Right after step 3, the state is
+Step 2 puts the first qubit in the state $|+\rangle$. In step 3, $X$ turns $|0\rangle$ into $|1\rangle$, and $H$ turns that into $|-\rangle$. Step 4 is the only query, and right after it, the state is
 $$
 Q_f |+\rangle|-\rangle = \frac{1}{\sqrt{2}} \left( (-1)^{f(0)} |0\rangle + (-1)^{f(1)} |1\rangle \right) |-\rangle.
 $$
 Let's go through what the first qubit looks like in each case. If $f(0)$ and $f(1)$ are both 0, both signs are plus, and the first qubit is in the state $|+\rangle$. If they're both 1, both signs are minus, so it's in the state $-|+\rangle$, and that's the same state as $|+\rangle$, since a minus sign on the whole thing is a global phase. If $f(0)$ and $f(1)$ are different, one sign is plus and the other is minus, so the first qubit is in the state $|-\rangle$ or $-|-\rangle$, and those two are the same state as well. So all we have to do is find out if the first qubit is in the state $|+\rangle$ or $|-\rangle$.
 
-If you measured it right away, you'd get 0 or 1 with probability $\frac{1}{2}$ in both cases, which doesn't tell you anything, so that's why step 4 is there. We know that $H|+\rangle = |0\rangle$ and $H|-\rangle = |1\rangle$, so after another $H$, you get 0 if $f(0) = f(1)$ and 1 if $f(0) \neq f(1)$, every single time.
+If you measured it right away, you'd get 0 or 1 with probability $\frac{1}{2}$ in both cases, which doesn't tell you anything, so that's why step 5 is there. We know that $H|+\rangle = |0\rangle$ and $H|-\rangle = |1\rangle$, so after another $H$, you get 0 if $f(0) = f(1)$ and 1 if $f(0) \neq f(1)$, every single time.
 
 ::figure[The circuit for Deutsch's algorithm. The two horizontal lines are qubits that both start in the state $|0\rangle$. The boxes marked $H$ are Hadamard gates, the box marked $X$ is an $X$ gate, the tall box marked $Q_f$ is the gate for $f$ acting on both qubits, and the box with a dial is a measurement of the first qubit.]{src="/images/circuit-deutsch.svg"}
 
